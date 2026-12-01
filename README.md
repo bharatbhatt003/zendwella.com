@@ -35,3 +35,7 @@ Remote Unsplash images are visual placeholders. Verify availability and licensin
 
 ## Hero background video update
 The homepage hero now uses a luxury modern-property video from Pexels instead of the previous generic clip. It is configured as a muted, autoplaying, looping background video with a property-image poster fallback. The video is remotely hosted, so it requires an internet connection. Before commercial launch, review the current Pexels license and consider hosting an optimized copy in your own site's assets folder for more reliable playback.
+
+
+## AOS (Animate On Scroll)
+AOS 2.3.4 is included from cdnjs. Selected section headings, property imagery, the 3D architecture feature, values and contact content animate as they enter the viewport. Animations run once, use a smooth easing curve, and are disabled when the visitor has enabled reduced motion in their operating system. An internet connection is required to load the AOS CDN assets.

@@ -46,6 +46,23 @@ frame();canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();canvas
 }catch(err){console.warn("3D scene unavailable",err);canvas.style.display="none";}
 }
 
+
+// AOS (Animate On Scroll) — section and element entrance animations.
+function initAOS(){
+  if (!window.AOS) return;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  AOS.init({
+    duration: 900,
+    easing: "ease-out-cubic",
+    once: true,
+    offset: 90,
+    delay: 0,
+    disable: reduceMotion
+  });
+  window.addEventListener("load", () => AOS.refreshHard(), { once: true });
+}
+document.addEventListener("DOMContentLoaded", initAOS);
+
 // Refined section transitions and cinematic hero media.
 function initSectionReveals(){
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
