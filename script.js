@@ -45,4 +45,53 @@ const orbit=p*1.3;camera.position.set(Math.sin(orbit)*14+8*(1-p),7.5-p*1.4,Math.
 frame();canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();canvas.style.opacity=".25";});
 }catch(err){console.warn("3D scene unavailable",err);canvas.style.display="none";}
 }
+
+// Refined section transitions and cinematic hero media.
+function initSectionReveals(){
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const groups = [
+    [".about .two-col", ".about-photo"],
+    [".build-copy", ".scene"],
+    [".heading-row", ".filters", ".property-grid article", ".sample-note"],
+    [".arch-copy"],
+    [".service-list a"],
+    [".values-photo", ".values-copy"],
+    [".contact-grid > div", ".contact-grid form"]
+  ];
+  groups.forEach((selectors, groupIndex) => {
+    selectors.forEach((selector, selectorIndex) => {
+      document.querySelectorAll(selector).forEach((el, i) => {
+        if (el.closest(".hero")) return;
+        el.classList.add("reveal");
+        if (selectorIndex % 2 === 0 && i % 2 === 1) el.classList.add("reveal-scale");
+        if (selector === ".values-photo" || selector === ".contact-grid > div") el.classList.add("reveal-left");
+        if (selector === ".values-copy" || selector === ".contact-grid form") el.classList.add("reveal-right");
+        if (reduceMotion) { el.classList.add("revealed"); return; }
+        revealObserver.observe(el);
+      });
+    });
+  });
+  if (reduceMotion) return;
+  // Stagger the cards and service rows as they enter the viewport.
+  document.querySelectorAll(".property-grid article,.service-list a").forEach((el,i)=>{
+    el.style.transitionDelay = `${(i%4)*90}ms`;
+  });
+}
+const revealObserver = new IntersectionObserver((entries, observer) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add("revealed");
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:.12,rootMargin:"0px 0px -45px 0px"});
+document.addEventListener("DOMContentLoaded", initSectionReveals);
+const heroVideo = document.querySelector(".hero-video");
+if(heroVideo){
+  heroVideo.muted = true;
+  const playVideo = () => heroVideo.play().catch(()=>{ /* poster image remains as fallback */ });
+  document.addEventListener("visibilitychange",()=>{ if(document.hidden) heroVideo.pause(); else playVideo(); });
+  playVideo();
+}
+
 })();
